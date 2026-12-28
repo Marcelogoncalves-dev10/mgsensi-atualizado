@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>MG SENSI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <h1>MG SENSI</h1>
+      <span class="brand-line"></span>
+      <p>GERADOR DE SENSIBILIDADE • FREE FIRE</p>
+    </header>
+
+    <section class="panel" id="login-panel" aria-labelledby="login-title">
+      <div class="section-heading">
+        <span class="eyebrow">ACESSO RESTRITO</span>
+        <h2 id="login-title">Entrar</h2>
+        <p>Informe seus dados para acessar o gerador.</p>
+      </div>
+      <form id="login-form" autocomplete="on">
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" placeholder="Digite seu e-mail" autocomplete="username" required>
+        <label for="password">Senha</label>
+        <input id="password" name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+        <p class="error-message" id="login-error" role="alert" aria-live="polite"></p>
+        <button class="primary-button" type="submit">Entrar <span aria-hidden="true">→</span></button>
+      </form>
+    </section>
+
+    <section class="panel hidden" id="generator-panel" aria-labelledby="generator-title">
+      <div class="section-heading">
+        <span class="eyebrow">CONFIGURAÇÃO PERSONALIZADA</span>
+        <h2 id="generator-title">Seu dispositivo</h2>
+        <p>Informe o modelo do aparelho para gerar uma configuração inicial.</p>
+      </div>
+      <form id="generator-form">
+        <label for="phone-model">Qual é o modelo do seu celular?</label>
+        <input id="phone-model" name="phone-model" type="text" placeholder="Ex.: Galaxy A15, Redmi Note 13" autocomplete="off">
+        <label class="checkbox-row" for="include-dpi">
+          <input id="include-dpi" type="checkbox">
+          <span class="custom-check" aria-hidden="true"></span>
+          Incluir DPI
+        </label>
+        <button class="primary-button" id="generate-button" type="submit">Gerar sensibilidade <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="loading-state hidden" id="loading-state" aria-live="polite">
+        <div class="crosshair" aria-hidden="true"><span></span></div>
+        <p id="loading-text">Lendo o modelo do celular</p>
+        <div class="loading-track"><span></span></div>
+      </div>
+
+      <section class="result hidden" id="result" aria-live="polite">
+        <div class="result-top">
+          <span class="eyebrow">CONFIGURAÇÃO GERADA</span>
+          <h3 id="result-model"></h3>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span>Geral</span><strong id="general-value"></strong></article>
+          <article class="stat-card"><span>AWM</span><strong id="awm-value"></strong></article>
+          <article class="stat-card"><span>Olhadinha</span><strong id="look-value"></strong></article>
+          <article class="stat-card"><span>Botão de tiro</span><strong id="fire-value"></strong></article>
+        </div>
+        <div class="extra-values">
+          <div><span>Ponto vermelho</span><strong id="red-dot-value"></strong></div>
+          <div><span>Mira 2x</span><strong id="scope2-value"></strong></div>
+          <div><span>Mira 4x</span><strong id="scope4-value"></strong></div>
+        </div>
+        <div class="dpi-info hidden" id="dpi-info"></div>
+        <p class="profile-warning hidden" id="profile-warning">Modelo não reconhecido: foi usado um perfil intermediário.</p>
+        <p class="result-note">Teste no Campo de Treinamento. Se a mira passar da cabeça, diminua de 5 em 5; se ficar no peito, aumente.</p>
+        <button class="secondary-button" id="reset-button" type="button">Gerar outra configuração</button>
+      </section>
+    </section>
+    <footer>MG SENSI <span>•</span> Ajuste e teste sua jogabilidade</footer>
+  </main>
+</body>
+</html>
